@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="A live weather dashboard with current conditions and a five-day forecast.">
+  <title>WeatherNow — Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="WeatherNow home"><span class="brand-mark">W</span><span>weather<span class="brand-light">now</span></span></a>
+      <span class="live-label"><span class="live-dot"></span> LIVE WEATHER</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">YOUR DAILY WEATHER UPDATE</p>
+      <h1>Know before<br><span>you go.</span></h1>
+      <p class="intro-copy">Real-time conditions and a five-day outlook for any city.</p>
+    </section>
+
+    <section class="search-panel" aria-label="Search weather by city">
+      <form id="search-form" class="search-form" novalidate>
+        <label class="sr-only" for="city-input">Enter city name</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" type="search" placeholder="Search a city, e.g. Pune" autocomplete="off" maxlength="70">
+        <button id="search-button" type="submit">Search <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite">Enter a city to check its weather.</p>
+    </section>
+
+    <section id="weather-content" class="weather-content" aria-live="polite">
+      <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">☼</div>
+        <h2>Your forecast starts here</h2>
+        <p>Search for a city to see current weather and the next five days.</p>
+      </div>
+    </section>
+
+    <footer><span>Weather data by Open-Meteo</span><span>Made for learning · Project 04</span></footer>
+  </main>
+</body>
+</html>
