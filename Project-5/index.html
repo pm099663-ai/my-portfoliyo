@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f0">
+  <meta name="description" content="A small interactive shop with a working cart and checkout preview.">
+  <title>Goods & Co. — Everyday Essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Goods and Co home"><span class="brand-icon">g.</span> goods<span>&co.</span></a>
+    <nav aria-label="Main navigation"><a href="#shop">Shop</a><a href="#about">Our idea</a></nav>
+    <a class="cart-shortcut" href="#cart" aria-label="Go to shopping cart">Bag <span id="header-count">0</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE EVERYDAY EDIT · 2026</p>
+        <h1>Good things.<br><span>Simply chosen.</span></h1>
+        <p>Useful little upgrades for your desk, your space and your everyday routine.</p>
+        <a class="hero-link" href="#shop">Explore the collection <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle"></div><div class="art-card art-card-one">✳<small>GOOD<br>DESIGN</small></div>
+        <div class="art-card art-card-two">☼<small>DAILY<br>RITUALS</small></div>
+        <span class="art-spark">✦</span>
+      </div>
+    </section>
+
+    <section id="shop" class="shop-section">
+      <div class="section-heading"><div><p class="eyebrow">CURATED FOR YOU</p><h2>Shop the essentials</h2></div><p class="section-note">Thoughtful picks. Fair prices.</p></div>
+      <div id="product-grid" class="product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="cart" class="cart-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR SELECTION</p><h2>Your shopping bag <span id="cart-heading-count" class="heading-count">(0)</span></h2></div><span class="secure-note">Demo store · No payment</span></div>
+      <div class="cart-layout">
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead>
+            <tbody id="cart-items"></tbody>
+          </table>
+          <div id="empty-cart" class="empty-cart"><span>🛍</span><h3>Your bag is waiting</h3><p>Add something you like from the collection.</p><a href="#shop">Browse products →</a></div>
+        </div>
+        <aside class="summary-card">
+          <h3>Order summary</h3>
+          <div class="summary-row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <div class="summary-row"><span>Delivery</span><strong id="delivery">₹0</strong></div>
+          <div class="summary-row total-row"><span>Grand total</span><strong id="grand-total">₹0</strong></div>
+          <p class="delivery-hint" id="delivery-hint">Add items to calculate delivery.</p>
+          <button id="checkout-button" class="checkout-button" type="button" disabled>Preview checkout <span>→</span></button>
+          <p class="demo-caption">Checkout is a preview only. No payment is collected.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="about-strip"><span>✳</span><p>Less clutter. Better everyday things.</p><span>✳</span></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="./"><span class="brand-icon">g.</span> goods<span>&co.</span></a><p>Practice project · Built with HTML, CSS & JavaScript</p><p>© 2026 Goods & Co.</p></footer>
+
+  <dialog id="checkout-modal" class="checkout-modal" aria-labelledby="modal-title">
+    <div class="modal-top"><span class="modal-mark">g.</span><button id="close-modal" class="icon-button" type="button" aria-label="Close checkout preview">×</button></div>
+    <p class="eyebrow">ALMOST THERE</p><h2 id="modal-title">Your order preview</h2>
+    <p class="modal-description">Here’s a summary of the items in your bag.</p>
+    <div id="modal-items" class="modal-items"></div>
+    <div class="modal-total"><span>Estimated total</span><strong id="modal-grand-total">₹0</strong></div>
+    <div class="demo-notice"><strong>Demo checkout</strong><br>This is a portfolio preview. No payment or order will be placed.</div>
+    <button id="done-button" class="checkout-button" type="button">Got it</button>
+  </dialog>
+</body>
+</html>
