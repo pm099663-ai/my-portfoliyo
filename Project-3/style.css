@@ -1,0 +1,73 @@
+:root {
+  --ink: #17233b;
+  --muted: #718096;
+  --line: #e7ebf2;
+  --blue: #315ee8;
+  --blue-dark: #244bc7;
+  --pale: #f5f7fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(circle at 50% 0%, #eaf0ff 0, #f7f8fc 38rem, #f7f8fc 100%);
+  font-family: "DM Sans", sans-serif;
+}
+button, a { font: inherit; }
+.page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 76px 0 34px; }
+.heading { max-width: 690px; margin: 0 auto 52px; text-align: center; }
+.eyebrow, .plan-label, .features-title { letter-spacing: .14em; font-size: 11px; font-weight: 700; }
+.eyebrow { color: var(--blue); margin: 0 0 15px; }
+h1 { font: 800 clamp(36px, 5vw, 54px)/1.12 "Manrope", sans-serif; letter-spacing: -.045em; margin: 0; }
+h1 span { color: var(--blue); }
+.intro { color: var(--muted); line-height: 1.7; max-width: 540px; margin: 17px auto 25px; font-size: 15px; }
+.billing { display: inline-flex; align-items: center; gap: 4px; padding: 5px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 5px 18px #25375b0b; }
+.billing-button { border: 0; background: transparent; color: #65728a; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700; transition: background .2s, color .2s, box-shadow .2s; }
+.billing-button.active { background: var(--ink); color: white; box-shadow: 0 3px 8px #17233b25; }
+.save { color: #16835c; background: #e6f7ef; padding: 4px 7px; border-radius: 5px; margin-left: 4px; font-size: 10px; }
+.billing-button.active .save { color: #d8ffeb; background: #ffffff20; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 22px; }
+.plan-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 30px 27px 27px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 12px 35px #2638580b; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.plan-card:hover { transform: translateY(-6px); box-shadow: 0 20px 42px #26385819; border-color: #cbd6f5; }
+.plan-card.popular { border: 2px solid var(--blue); box-shadow: 0 16px 40px #315ee81c; }
+.plan-card.popular:hover { box-shadow: 0 24px 48px #315ee82b; }
+.plan-top { padding-bottom: 25px; border-bottom: 1px solid var(--line); }
+.plan-label { color: var(--blue); margin: 0 0 12px; }
+h2 { font: 700 21px "Manrope", sans-serif; letter-spacing: -.025em; margin: 0 0 8px; }
+.description { min-height: 44px; color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0 0 22px; }
+.price-row { display: flex; align-items: flex-start; gap: 3px; }
+.currency { font-size: 20px; font-weight: 700; padding-top: 8px; }
+.price { font: 800 46px/1 "Manrope", sans-serif; letter-spacing: -.055em; }
+.unit { margin: 7px 0 21px 2px; color: var(--muted); font-size: 12px; }
+.cta { display: flex; justify-content: space-between; align-items: center; text-decoration: none; border-radius: 9px; padding: 13px 15px; font-size: 13px; font-weight: 700; transition: background .2s, transform .2s; }
+.cta:hover { transform: translateY(-2px); }
+.cta.secondary { color: var(--ink); background: #f0f3f9; }
+.cta.secondary:hover { background: #e5eaf4; }
+.cta.primary { color: white; background: var(--blue); }
+.cta.primary:hover { background: var(--blue-dark); }
+.features { padding-top: 23px; }
+.features-title { color: #8a96aa; font-size: 9px; margin: 0 0 16px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 13px; }
+li { position: relative; padding-left: 23px; color: #526078; font-size: 12px; }
+li::before { content: "✓"; position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 15px; height: 15px; color: #16835c; background: #e6f7ef; border-radius: 50%; font-size: 10px; font-weight: 700; }
+.ribbon { position: absolute; top: 17px; right: -34px; width: 130px; padding: 6px 0; text-align: center; transform: rotate(37deg); background: var(--blue); color: white; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.best-value { position: absolute; top: 16px; right: 16px; padding: 5px 8px; border-radius: 5px; color: #16835c; background: #e6f7ef; font-size: 8px; font-weight: 800; letter-spacing: .08em; }
+.footer { color: #9aa4b5; text-align: center; font-size: 11px; margin-top: 34px; }
+a:focus-visible, button:focus-visible { outline: 3px solid #f1b94b; outline-offset: 3px; }
+@media (max-width: 800px) {
+  .page { padding-top: 55px; }
+  .plans { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .plan-card.popular { order: -1; }
+  .heading { margin-bottom: 36px; }
+  .description { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .page { width: min(100% - 28px, 480px); padding-top: 42px; }
+  .plan-card { padding: 25px 22px; }
+  .billing-button { padding: 9px 11px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  .plan-card:hover, .cta:hover { transform: none; }
+}
